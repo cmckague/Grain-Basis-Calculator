@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USD Basis Calculator</title>
+
+<style>
+body {
+  font-family: Arial;
+  padding: 20px;
+  max-width: 400px;
+  margin: auto;
+  background: #f4f4f4;
+}
+
+h2 { text-align: center; }
+
+input {
+  width: 100%;
+  padding: 16px;
+  font-size: 18px;
+  margin: 12px 0;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  font-size: 18px;
+  background: #2c7;
+  border: none;
+  color: white;
+  border-radius: 6px;
+}
+
+.result {
+  margin-top: 25px;
+  font-size: 26px;
+  text-align: center;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h2>USD Basis</h2>
+
+<input id="cad" type="number" step="0.01" placeholder="CAD Basis">
+
+<input id="fut" type="number" step="0.01" placeholder="Futures Price">
+
+<input id="fx" type="number" step="0.0001" placeholder="USD Conversion (e.g. 0.74)">
+
+<button onclick="calc()">Calculate</button>
+
+<div class="result" id="out"></div>
+
+<script>
+function calc() {
+  let cad = parseFloat(document.getElementById("cad").value);
+  let futures = parseFloat(document.getElementById("fut").value);
+  let fx = parseFloat(document.getElementById("fx").value);
+
+  if (isNaN(cad) || isNaN(futures) || isNaN(fx)) {
+    document.getElementById("out").innerText = "Enter all values";
+    return;
+  }
+
+  let usd = ((cad + futures) * fx) - futures;
+
+  document.getElementById("out").innerText =
+    "USD Basis: " + usd.toFixed(2);
+}
+</script>
+
+</body>
+</html>
